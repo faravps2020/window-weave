@@ -1,0 +1,285 @@
+{
+  "version": 1,
+  "values": [
+    {
+      "name": "maximum tab width",
+      "group": "appearance",
+      "value": 200,
+      "source": "TidyTabs.Gui.exe IL constructor RVA 0xAD4C, token 0x06000362",
+      "unit": "px at 96 DPI"
+    },
+    {
+      "name": "show application icons",
+      "group": "appearance",
+      "value": true,
+      "source": "TidyTabs.Gui.exe IL constructor RVA 0xAD4C, token 0x06000362"
+    },
+    {
+      "name": "active tab opacity",
+      "group": "appearance",
+      "value": 191,
+      "source": "TidyTabs.Gui.exe IL constructor RVA 0xAD4C, token 0x06000362",
+      "unit": "0–255"
+    },
+    {
+      "name": "inactive tab opacity",
+      "group": "appearance",
+      "value": 63,
+      "source": "TidyTabs.Gui.exe IL constructor RVA 0xAD4C, token 0x06000362",
+      "unit": "0–255"
+    },
+    {
+      "name": "hover tab opacity",
+      "group": "appearance",
+      "value": 255,
+      "source": "TidyTabs.Gui.exe IL constructor RVA 0xAD4C, token 0x06000362",
+      "unit": "0–255"
+    },
+    {
+      "name": "tab opacity while dragging",
+      "group": "appearance",
+      "value": 255,
+      "source": "TidyTabs.Gui.exe IL constructor RVA 0xAD4C, token 0x06000362",
+      "unit": "0–255"
+    },
+    {
+      "name": "drag thumbnail opacity",
+      "group": "appearance",
+      "value": 128,
+      "source": "TidyTabs.Gui.exe IL constructor RVA 0xAD4C, token 0x06000362",
+      "unit": "0–255"
+    },
+    {
+      "name": "drag thumbnail size",
+      "group": "appearance",
+      "value": 300,
+      "source": "TidyTabs.Gui.exe IL constructor RVA 0xAD4C, token 0x06000362",
+      "unit": "px"
+    },
+    {
+      "name": "preferred color mode",
+      "group": "appearance",
+      "value": "per application",
+      "source": "TidyTabs.Gui.exe IL constructor RVA 0xAD4C, token 0x06000362"
+    },
+    {
+      "name": "custom active color",
+      "group": "appearance",
+      "value": "RGB 255,140,0",
+      "source": "TidyTabs.Gui.exe IL constructor RVA 0xAD4C, token 0x06000362"
+    },
+    {
+      "name": "custom inactive color",
+      "group": "appearance",
+      "value": "RGB 255,255,255",
+      "source": "TidyTabs.Gui.exe IL constructor RVA 0xAD4C, token 0x06000362"
+    },
+    {
+      "name": "new tab button",
+      "group": "appearance",
+      "value": true,
+      "source": "TidyTabs.Gui.exe IL constructor RVA 0xAD4C, token 0x06000362"
+    },
+    {
+      "name": "hide new tab button for mixed apps",
+      "group": "appearance",
+      "value": true,
+      "source": "TidyTabs.Gui.exe IL constructor RVA 0xAD4C, token 0x06000362"
+    },
+    {
+      "name": "hide new tab button for single tab",
+      "group": "appearance",
+      "value": false,
+      "source": "TidyTabs.Gui.exe IL constructor RVA 0xAD4C, token 0x06000362"
+    },
+    {
+      "name": "show close tab button",
+      "group": "appearance",
+      "value": false,
+      "source": "TidyTabs.Gui.exe IL constructor RVA 0xAD4C, token 0x06000362"
+    },
+    {
+      "name": "single tab auto-hide",
+      "group": "behavior",
+      "value": true,
+      "source": "TidyTabs.Gui.exe IL constructor RVA 0xAD4C, token 0x06000362"
+    },
+    {
+      "name": "screen edge auto-hide",
+      "group": "behavior",
+      "value": true,
+      "source": "TidyTabs.Gui.exe IL constructor RVA 0xAD4C, token 0x06000362"
+    },
+    {
+      "name": "adjacent window protection",
+      "group": "behavior",
+      "value": true,
+      "source": "TidyTabs.Gui.exe IL constructor RVA 0xAD4C, token 0x06000362"
+    },
+    {
+      "name": "tab reordering",
+      "group": "behavior",
+      "value": true,
+      "source": "TidyTabs.Gui.exe IL constructor RVA 0xAD4C, token 0x06000362"
+    },
+    {
+      "name": "double-click rename",
+      "group": "behavior",
+      "value": true,
+      "source": "TidyTabs.Gui.exe IL constructor RVA 0xAD4C, token 0x06000362"
+    },
+    {
+      "name": "middle-click close",
+      "group": "behavior",
+      "value": true,
+      "source": "TidyTabs.Gui.exe IL constructor RVA 0xAD4C, token 0x06000362"
+    },
+    {
+      "name": "tooltip for clipped title",
+      "group": "behavior",
+      "value": true,
+      "source": "TidyTabs.Gui.exe IL constructor RVA 0xAD4C, token 0x06000362"
+    },
+    {
+      "name": "hover content preview",
+      "group": "behavior",
+      "value": true,
+      "source": "TidyTabs.Gui.exe IL constructor RVA 0xAD4C, token 0x06000362"
+    },
+    {
+      "name": "activate tab when dragging a file",
+      "group": "behavior",
+      "value": true,
+      "source": "TidyTabs.Gui.exe IL constructor RVA 0xAD4C, token 0x06000362"
+    },
+    {
+      "name": "enable global shortcuts",
+      "group": "behavior",
+      "value": true,
+      "source": "TidyTabs.Gui.exe IL constructor RVA 0xAD4C, token 0x06000362"
+    },
+    {
+      "name": "show tray icon",
+      "group": "general",
+      "value": true,
+      "source": "TidyTabs.Gui.exe IL constructor RVA 0xAD4C, token 0x06000362"
+    },
+    {
+      "name": "auto-update enabled",
+      "group": "general",
+      "value": true,
+      "source": "TidyTabs.Gui.exe IL constructor RVA 0xAD4C, token 0x06000362"
+    },
+    {
+      "name": "update check interval",
+      "group": "general",
+      "value": 7,
+      "source": "Nurgo General guide",
+      "unit": "days"
+    },
+    {
+      "name": "default group position enabled",
+      "group": "groups",
+      "value": false,
+      "source": "TidyTabs.Gui.exe IL constructor RVA 0x9870, token 0x060002CC"
+    },
+    {
+      "name": "default group position width",
+      "group": "groups",
+      "value": 300,
+      "source": "TidyTabs.Gui.exe IL constructor RVA 0x9870, token 0x060002CC",
+      "unit": "px"
+    },
+    {
+      "name": "default group position height",
+      "group": "groups",
+      "value": 300,
+      "source": "TidyTabs.Gui.exe IL constructor RVA 0x9870, token 0x060002CC",
+      "unit": "px"
+    },
+    {
+      "name": "default group order",
+      "group": "groups",
+      "value": "inclusion rules, ascending",
+      "source": "TidyTabs.Gui.exe IL constructor RVA 0x9870, token 0x060002CC"
+    },
+    {
+      "name": "rule matching",
+      "group": "groups",
+      "value": "enabled rules combine specified fields; first matching group wins",
+      "source": "Nurgo Groups and Rule Editor guides; daemon function 0x495530"
+    },
+    {
+      "name": "tab creation",
+      "group": "groups",
+      "value": "launch selected application and attach the resulting window",
+      "source": "daemon function 0x4B7180; Nurgo Appearance guide"
+    },
+    {
+      "name": "hide tabs for other virtual desktops",
+      "group": "windows",
+      "value": true,
+      "source": "daemon function 0x4AFE90"
+    },
+    {
+      "name": "Chrome identity",
+      "group": "name persistence",
+      "value": "absolute user data folder and profile directory",
+      "source": "user request; Chromium shell_integration_win.cc per-window profile identifier"
+    },
+    {
+      "name": "always-visible Chrome strip",
+      "group": "chrome bar",
+      "value": "same-monitor overlay at Maximize or F11",
+      "source": "user request"
+    },
+    {
+      "name": "open Chrome strip",
+      "group": "chrome bar",
+      "value": "width of tab controls; Chrome begins below the strip",
+      "source": "user request"
+    },
+    {
+      "name": "tab height",
+      "group": "chrome bar",
+      "value": 26,
+      "unit": "px at 96 DPI",
+      "estimated": true
+    },
+    {
+      "name": "minimum open width",
+      "group": "chrome bar",
+      "value": 72,
+      "unit": "px at 96 DPI",
+      "estimated": true
+    },
+    {
+      "name": "edge hover reveal delay",
+      "group": "behavior",
+      "value": 250,
+      "unit": "ms",
+      "source": "Daemon 0x4BCAC0 (timer 2) and 0x4B8D30"
+    },
+    {
+      "name": "preview hover delay",
+      "group": "behavior",
+      "value": 450,
+      "unit": "ms",
+      "source": "Daemon 0x4BCAC0 (timer 3), 0x4B8D30 and 0x4BE860"
+    },
+    {
+      "name": "file hover activation delay",
+      "group": "behavior",
+      "value": 500,
+      "unit": "ms",
+      "source": "Daemon 0x4CB920 (timer 1), 0x4B8D30 and 0x4B0710"
+    },
+    {
+      "name": "start-up default for a new installation",
+      "group": "general",
+      "value": false,
+      "unit": "boolean",
+      "estimated": true
+    }
+  ]
+}

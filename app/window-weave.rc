@@ -1,0 +1,29 @@
+#include "window-weave-version.h"
+
+WINDOW_WEAVE_ICON ICON "assets/window-weave.ico"
+
+1 VERSIONINFO
+FILEVERSION WEAVE_VERSION
+PRODUCTVERSION WEAVE_VERSION
+FILEFLAGSMASK 0x3fL
+FILEFLAGS 0
+FILEOS 0x40004L
+FILETYPE 0x1L
+FILESUBTYPE 0
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904B0"
+        BEGIN
+            VALUE "FileDescription", "Window Weave"
+            VALUE "FileVersion", WEAVE_VERSION_TEXT
+            VALUE "OriginalFilename", "window-weave.exe"
+            VALUE "ProductName", "Window Weave"
+            VALUE "ProductVersion", WEAVE_VERSION_TEXT
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x0409, 1200
+    END
+END

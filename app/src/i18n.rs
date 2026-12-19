@@ -1,0 +1,747 @@
+use crate::model::Language;
+
+pub fn tr(lang: Language, text: &'static str) -> &'static str {
+    if lang == Language::English {
+        return text;
+    }
+    match lang {
+        Language::English => text,
+        Language::Persian => persian(text),
+        Language::German => german(text),
+        Language::French => french(text),
+        Language::Spanish => spanish(text),
+    }
+}
+
+pub fn tr_open_windows(lang: Language, count: usize) -> String {
+    match lang {
+        Language::English => format!("{count} open windows"),
+        Language::Persian => format!("{count} پنجرهٔ باز"),
+        Language::German => format!("{count} offene Fenster"),
+        Language::French => format!("{count} fenêtres ouvertes"),
+        Language::Spanish => format!("{count} ventanas abiertas"),
+    }
+}
+
+pub fn tr_selected_count(lang: Language, count: usize) -> String {
+    match lang {
+        Language::English => format!("{count} selected"),
+        Language::Persian => format!("{count} مورد انتخاب‌شده"),
+        Language::German => format!("{count} ausgewählt"),
+        Language::French => format!("{count} sélectionnés"),
+        Language::Spanish => format!("{count} seleccionados"),
+    }
+}
+
+pub fn tr_count_kind(lang: Language, count: usize, is_member: bool) -> String {
+    match (lang, is_member) {
+        (Language::Persian, true) => format!("{count} عضو"),
+        (Language::Persian, false) => format!("{count} شرط"),
+        (Language::German, true) => format!("{count} Mitglied{}", if count == 1 { "" } else { "er" }),
+        (Language::German, false) => format!("{count} Regel{}", if count == 1 { "" } else { "n" }),
+        (Language::French, true) => format!("{count} membre{}", if count == 1 { "" } else { "s" }),
+        (Language::French, false) => format!("{count} règle{}", if count == 1 { "" } else { "s" }),
+        (Language::Spanish, true) => format!("{count} miembro{}", if count == 1 { "" } else { "s" }),
+        (Language::Spanish, false) => format!("{count} regla{}", if count == 1 { "" } else { "s" }),
+        (_, true) => format!("{count} member{}", if count == 1 { "" } else { "s" }),
+        (_, false) => format!("{count} rule{}", if count == 1 { "" } else { "s" }),
+    }
+}
+
+pub fn tr_rule_default_name(lang: Language, number: usize) -> String {
+    match lang {
+        Language::Persian => format!("شرط {number}"),
+        Language::German => format!("Regel {number}"),
+        Language::French => format!("Règle {number}"),
+        Language::Spanish => format!("Regla {number}"),
+        Language::English => format!("Rule {number}"),
+    }
+}
+
+pub fn tr_app_build(lang: Language, version: &str, build: &str) -> String {
+    match lang {
+        Language::Persian => format!("نسخهٔ Window Weave {version} (ساخت {build})"),
+        Language::German => format!("Window Weave {version} ({build}-Build)"),
+        Language::French => format!("Window Weave {version} (version {build})"),
+        Language::Spanish => format!("Window Weave {version} (compilación {build})"),
+        Language::English => format!("Window Weave {version} ({build} build)"),
+    }
+}
+
+pub fn tr_version_available(lang: Language, version: &str) -> String {
+    match lang {
+        Language::Persian => format!("نسخهٔ {version} آمادهٔ دریافت است"),
+        Language::German => format!("Version {version} ist verfügbar"),
+        Language::French => format!("La version {version} est disponible"),
+        Language::Spanish => format!("La versión {version} está disponible"),
+        Language::English => format!("Version {version} is available"),
+    }
+}
+
+pub fn tr_duplicate_shortcut(lang: Language, owner_title: &'static str) -> String {
+    let owner = tr(lang, owner_title);
+    match lang {
+        Language::Persian => format!("قبلاً به «{owner}» اختصاص یافته است."),
+        Language::German => format!("Bereits zugewiesen an: {owner}."),
+        Language::French => format!("Déjà attribué à : {owner}."),
+        Language::Spanish => format!("Ya asignado a: {owner}."),
+        Language::English => format!("Already assigned to {owner}."),
+    }
+}
+
+pub fn tr_win_error_shortcut(lang: Language, code: u32) -> String {
+    match lang {
+        Language::Persian => format!("ویندوز این ترکیب کلید را رد کرد (خطای {code})."),
+        Language::German => format!("Windows hat diese Kombination abgelehnt (Fehler {code})."),
+        Language::French => format!("Windows a refusé cette combinaison (erreur {code})."),
+        Language::Spanish => format!("Windows rechazó esta combinación (error {code})."),
+        Language::English => format!("Windows rejected this combination (error {code})."),
+    }
+}
+
+pub fn tr_already_grouped(lang: Language, group: &str) -> String {
+    match lang {
+        Language::Persian => format!("در گروه است · {group}"),
+        Language::German => format!("Bereits gruppiert · {group}"),
+        Language::French => format!("Déjà groupé · {group}"),
+        Language::Spanish => format!("Ya agrupado · {group}"),
+        Language::English => format!("Already grouped · {group}"),
+    }
+}
+
+pub fn tr_profiles_line(lang: Language, list: &str) -> String {
+    match lang {
+        Language::Persian => format!("پروفایل‌ها · {list}"),
+        Language::German => format!("Profile · {list}"),
+        Language::French => format!("Profils · {list}"),
+        Language::Spanish => format!("Perfiles · {list}"),
+        Language::English => format!("Profiles · {list}"),
+    }
+}
+
+pub fn tr_from_group(lang: Language, name: &str) -> String {
+    match lang {
+        Language::Persian => format!("از {name}"),
+        Language::German => format!("Von {name}"),
+        Language::French => format!("De {name}"),
+        Language::Spanish => format!("De {name}"),
+        Language::English => format!("From {name}"),
+    }
+}
+
+pub fn tr_update_failed(lang: Language, error: &str) -> String {
+    match lang {
+        Language::Persian => format!("بررسی به‌روزرسانی ناموفق بود. {error}"),
+        Language::German => format!("Update-Prüfung fehlgeschlagen. {error}"),
+        Language::French => format!("Échec de la vérification. {error}"),
+        Language::Spanish => format!("Error al comprobar actualizaciones. {error}"),
+        Language::English => format!("Update check failed. {error}"),
+    }
+}
+
+pub fn tr_exported_to(lang: Language, path: &std::path::Path) -> String {
+    match lang {
+        Language::Persian => format!("تنظیمات در {} ذخیره شد.", path.display()),
+        _ => format!("Settings exported to {}", path.display()),
+    }
+}
+
+pub fn tr_restored_to(lang: Language, path: &std::path::Path) -> String {
+    match lang {
+        Language::Persian => format!("تنظیمات بازیابی شد. نسخهٔ پشتیبان در {} ذخیره شد.", path.display()),
+        _ => format!("Settings restored. Recovery copy saved to {}", path.display()),
+    }
+}
+
+pub fn tr_missing_property(lang: Language, property: &'static str) -> String {
+    let name = tr(lang, property);
+    match lang {
+        Language::Persian => format!("ویندوز مقدار «{name}» را برای این پنجره ارائه نکرد."),
+        _ => format!("Windows did not provide {name} for that window."),
+    }
+}
+
+fn persian(text: &'static str) -> &'static str {
+    match text {
+        // Navigation pages
+        "Workspace" => "فضای کار",
+        "Suggested groups" => "گروه‌های پیشنهادی",
+        "Saved groups" => "گروه‌های ذخیره‌شده",
+        "Exceptions" => "استثناها",
+        "Appearance" => "ظاهر تب‌ها",
+        "Behavior" => "رفتار و چیدمان",
+        "Shortcuts" => "میانبرها",
+        "General" => "عمومی",
+
+        // Workspace
+        "Open windows" => "پنجره‌های باز",
+        "Group selected" => "گروه‌بندی انتخاب‌شده‌ها",
+        "Select windows to group them, or drag one window’s tab onto another." => "پنجره‌ها را برای گروه‌بندی انتخاب کنید یا تب یک پنجره را روی دیگری بکشید.",
+        "Open a Windows app to see it here." => "یک برنامهٔ ویندوز باز کنید تا اینجا نمایش داده شود.",
+        "Open two Windows apps to create your first tab group." => "برای ساخت نخستین گروه تب، دو برنامهٔ ویندوز باز کنید.",
+        "Windows application" => "برنامهٔ ویندوز",
+        "Choose profile" => "انتخاب پروفایل",
+        "Select window" => "انتخاب پنجره",
+        "Switch" => "نمایش",
+        "Rename" => "تغییر نام",
+        "Profile" => "پروفایل",
+        "Group name" => "نام گروه",
+        "Save position" => "ذخیرهٔ موقعیت",
+        "Save and rejoin" => "ذخیره و پیوستن خودکار",
+        "Save these selected windows as a group for reopening." => "ذخیرهٔ این پنجره‌های انتخاب‌شده برای بازپیوستن خودکار.",
+        "Refresh" => "به‌روزرسانی",
+
+        // Suggested groups
+        "Create selected groups" => "ساخت گروه‌های انتخاب‌شده",
+        "Select available" => "انتخاب موارد موجود",
+        "Files and archives" => "فایل‌ها و آرشیوها",
+        "Documents and spreadsheets" => "اسناد و صفحه‌گسترده‌ها",
+        "Browsers" => "مرورگرها",
+        "Office" => "مجموعهٔ Office",
+        "Development tools" => "ابزارهای توسعه",
+        "AI Agents" => "عامل‌های هوش مصنوعی",
+        "Add to Agent Harness" => "افزودن به Agent Harness",
+        "Folder windows" => "پنجره‌های پوشه",
+        "Not detected" => "یافت نشد",
+        "Installed · closed" => "نصب‌شده · بسته",
+        "Open" => "باز",
+        "Closed" => "بسته",
+
+        // Saved groups
+        "Groups" => "گروه‌ها",
+        "New group" => "گروه جدید",
+        "Saved selections use chosen windows. Other windows join the first enabled automatic group that matches." => "گروه‌های ذخیره‌شده از پنجره‌های انتخابی استفاده می‌کنند. سایر پنجره‌ها به اولین گروه خودکار منطبق می‌پیوندند.",
+        "Enable group" => "فعال‌کردن گروه",
+        "Saved selection" => "انتخاب ذخیره‌شده",
+        "Automatic group" => "گروه خودکار",
+        "Selected windows rejoin using their application or Chrome profile." => "پنجره‌های انتخاب‌شده بر اساس برنامه یا پروفایل Chrome دوباره می‌پیوندند.",
+        "Edit members" => "ویرایش اعضا",
+        "Enable the group and the inclusion rules you want it to use." => "گروه و شرط‌های عضویت دلخواه را فعال کنید.",
+        "Name" => "نام",
+        "Descending" => "نزولی",
+        "Manual order" => "ترتیب دستی",
+        "Window opening order" => "ترتیب باز شدن پنجره",
+        "Group joining order" => "ترتیب ورود به گروه",
+        "Application" => "برنامه",
+        "Tab title" => "عنوان تب",
+        "Inclusion rules" => "شرط‌های عضویت",
+        "Set default position" => "تنظیم موقعیت پیش‌فرض",
+        "Maximized" => "بزرگ‌نمایی‌شده",
+        "Minimized" => "کمینه‌شده",
+        "Copy position from a window" => "کپی موقعیت از پنجرهٔ باز",
+        "Done" => "تأیید",
+        "Add open windows" => "افزودن پنجره‌های باز",
+        "Add by executable path" => "افزودن از مسیر فایل اجرایی",
+        "Browse…" => "مرور…",
+        "Choose Chrome profile" => "انتخاب پروفایل Chrome",
+        "Open the Chrome profile, then use Add open windows." => "پروفایل Chrome را باز کنید و سپس از افزودن پنجره‌های باز استفاده نمایید.",
+        "Save executable" => "ذخیرهٔ برنامه",
+        "Cancel" => "انصراف",
+        "No other open windows are available." => "پنجرهٔ باز دیگری در دسترس نیست.",
+        "Move here" => "انتقال به اینجا",
+        "Add" => "افزودن",
+        "Click to edit" => "برای ویرایش کلیک کنید",
+        "Reset member names" => "بازنشانی نام اعضا",
+        "Remove" => "حذف",
+        "Move up" => "انتقال به بالا",
+        "Move down" => "انتقال به پایین",
+        "Move up · Already first" => "انتقال به بالا · نخستین مورد است",
+        "Move down · Already last" => "انتقال به پایین · آخرین مورد است",
+        "Match by" => "روش تطبیق",
+        "Tab name" => "عنوان نمایشی تب",
+        "Custom tab name" => "نام دلخواه تب",
+        "Tab priority & saved names" => "اولویت تب‌ها و نام‌های ذخیره‌شده",
+        "Load saved / open tabs" => "بارگذاری نام‌ها / تب‌های باز",
+        "Add open tab" => "افزودن تب باز",
+        "Load saved Chrome profiles or open files (such as Excel workbooks) to reorder their tab priority with ↑/↓." => "پروفایل‌های ذخیره‌شدهٔ کروم یا فایل‌های باز (مثل فایل‌های اکسل) را بارگذاری کنید تا با ↑/↓ ترتیب نمایش آن‌ها را تعیین نمایید.",
+        "Title" => "عنوان",
+        "App" => "برنامه",
+        "Runs as Administrator" => "با دسترسی ادمین اجرا می‌شود",
+        "Some apps run as Administrator. Windows blocks grouping or resizing them until Window Weave also runs as Administrator." => "برخی برنامه‌ها با دسترسی ادمین اجرا می‌شوند. ویندوز اجازهٔ گروه‌بندی یا تغییر اندازهٔ آن‌ها را نمی‌دهد مگر اینکه Window Weave هم با دسترسی ادمین اجرا شود.",
+        "Restart as Administrator" => "اجرای مجدد با دسترسی ادمین",
+        "Running as Administrator" => "در حال اجرا با دسترسی ادمین",
+        "Required to group and resize apps that run as Administrator (e.g. v2rayN, Proxifier, Termifai)." => "برای گروه‌بندی و تغییر اندازهٔ برنامه‌های ادمین (مانند v2rayN، Proxifier و Termifai) لازم است.",
+        "Smart (path or update)" => "هوشمند (مسیر یا پس از آپدیت)",
+        "App name" => "نام برنامه",
+        "Exact path" => "مسیر دقیق فایل",
+        "Smart (custom / title)" => "هوشمند (نام دلخواه یا عنوان پنجره)",
+        "Window title / location" => "عنوان پنجره / مسیر پوشه",
+        "Smart (app + title)" => "هوشمند (نام برنامه + عنوان)",
+        "No open windows" => "پنجرهٔ بازی وجود ندارد",
+        "Pick window" => "انتخاب پنجره با نشانگر",
+        "Click the target window with the crosshair. Press Esc or right-click to cancel." => "روی پنجرهٔ هدف کلیک کنید. برای لغو Esc یا کلیک راست بزنید.",
+
+        // Exceptions & Rules
+        "Always allow tabs" => "همیشه تب‌ها مجاز باشند",
+        "Matching windows are eligible for tabs, even when an exclusion also matches. Hover settings in Behavior can still hide tabs until the pointer approaches the bar. Saved groups controls membership." => "پنجره‌های منطبق، حتی اگر در فهرست استثنا هم باشند، امکان تب‌دار شدن دارند. تنظیمات اشارهٔ ماوس در بخش «رفتار و چیدمان» همچنان می‌تواند نمایش تب را کنترل کند.",
+        "Exclude from tabs" => "مستثنا کردن از تب‌ها",
+        "Matching windows are excluded unless an enabled allow rule also matches." => "پنجره‌های منطبق بدون تب می‌مانند، مگر اینکه هم‌زمان یک شرط مجاز فعال هم برقرار باشد.",
+        "Add rule" => "افزودن شرط",
+        "No rules" => "هیچ شرطی تعریف نشده است",
+        "Rule name" => "نام شرط",
+        "Enabled" => "فعال",
+        "Disabled" => "غیرفعال",
+        "Enabled · no match conditions" => "فعال · بدون شرط تطبیق",
+        "Edit" => "ویرایش",
+        "Done editing" => "پایان ویرایش",
+        "Arguments" => "آرگومان‌ها",
+        "Window title" => "عنوان پنجره",
+        "Window class" => "کلاس پنجره",
+        "Windows app ID" => "شناسهٔ برنامهٔ ویندوز",
+        "Equals" => "برابر است با",
+        "Starts with" => "شروع می‌شود با",
+        "Ends with" => "پایان می‌یابد با",
+        "Contains" => "شامل است",
+        "Matches regex" => "تطبیق با Regex",
+        "Does not equal" => "برابر نیست با",
+        "Does not start with" => "شروع نمی‌شود با",
+        "Does not end with" => "پایان نمی‌یابد با",
+        "Does not contain" => "شامل نیست",
+        "Does not match regex" => "تطبیق ندارد با Regex",
+        "Browse" => "مرور",
+        "From open window" => "دریافت از پنجرهٔ باز",
+        "Invalid regular expression" => "عبارت باقاعده (Regex) نامعتبر است",
+        "Match any profile of this application" => "تطبیق با هر پروفایل این برنامه",
+        "Only the selected application or Chrome profile" => "فقط برنامه یا پروفایل Chrome انتخاب‌شده",
+        "Add a match condition to activate this rule." => "برای فعال‌شدن این شرط یک معیار تطبیق اضافه کنید.",
+
+        // Appearance
+        "Tab appearance" => "ظاهر تب‌ها",
+        "Tab bar" => "ظاهر نوار تب",
+        "Show application icons" => "نمایش آیکون برنامه",
+        "Show an app icon beside each tab title." => "نمایش آیکون برنامه در کنار عنوان هر تب.",
+        "Tab colors" => "رنگ‌بندی تب‌ها",
+        "Choose where the tab tint comes from." => "منبع رنگ‌آمیزی تب‌ها را انتخاب کنید.",
+        "Neutral" => "خنثی",
+        "Custom" => "سفارشی",
+        "Windows accent" => "رنگ ویندوز",
+        "Each application" => "رنگ هر برنامه",
+        "Use the same neutral tint for every application." => "استفاده از یک رنگ خنثی و یکدست برای همهٔ برنامه‌ها.",
+        "Use the two colors you choose here." => "استفاده از دو رنگ سفارشی انتخابی شما.",
+        "Use your Windows accent color." => "استفاده از رنگ اصلی (Accent) ویندوز.",
+        "Give each application its own tint." => "اختصاص رنگ متمایز به هر برنامه.",
+        "Active" => "تب فعال",
+        "Inactive" => "تب غیرفعال",
+        "Tint for the selected tab." => "رنگ پس‌زمینه برای تب فعال.",
+        "Tint for the other tabs." => "رنگ پس‌زمینه برای سایر تب‌ها.",
+        "Maximum tab width" => "بیشینهٔ عرض تب",
+        "Limit how wide a tab can grow for a long title." => "محدودکردن حداکثر عرض هر تب برای عنوان‌های طولانی.",
+        "Maximum title length" => "بیشینهٔ طول عنوان تب",
+        "Max title length" => "بیشینهٔ طول عنوان تب",
+        "Unlimited" => "نامحدود",
+        "Truncate displayed tab titles after this many characters (0 keeps full title)." => "کوتاه‌کردن عنوان نمایشی تب پس از این تعداد کاراکتر (عدد ۰ تمام عنوان را نشان می‌دهد).",
+        "Pointer over tabs" => "هنگام اشارهٔ ماوس به تب",
+        "Tabs during drag" => "تب‌ها هنگام کشیدن",
+        "Drag preview" => "پیش‌نمایش کشیدن",
+        "Drag preview width" => "عرض پیش‌نمایش کشیدن",
+        "Set the selected tab’s opacity while its window has focus." => "تنظیم شفافیت تب فعال هنگام تمرکز روی پنجره.",
+        "Set opacity for tabs when the pointer is away and they are inactive." => "تنظیم شفافیت تب‌های غیرفعال وقتی ماوس روی آن‌ها نیست.",
+        "Set opacity while the pointer is over the tab bar." => "تنظیم شفافیت نوار تب هنگام قرارگیری نشانگر ماوس روی آن.",
+        "Set tab bar opacity while a tab is being dragged." => "تنظیم شفافیت نوار تب هنگام جابه‌جایی تب.",
+        "Set the opacity of the window preview during a tab drag." => "تنظیم شفافیت تصویر پیش‌نمایش پنجره هنگام کشیدن تب.",
+        "Set the size of the window preview that follows the pointer during a tab drag." => "تنظیم اندازهٔ تصویر پیش‌نمایش هنگام کشیدن تب.",
+        "Opacity" => "شفافیت",
+        "Tab buttons" => "دکمه‌های نوار تب",
+        "Show new tab button" => "نمایش دکمهٔ تب جدید (+)",
+        "Hide new tab button for mixed applications" => "مخفی‌کردن + در گروه‌های ترکیبی",
+        "Hide new tab button for a single tab" => "مخفی‌کردن + برای تک‌تب",
+        "Show close tab button" => "نمایش دکمهٔ بستن (×)",
+        "Show a plus button that opens another window of the selected app." => "نمایش دکمهٔ + برای باز کردن پنجرهٔ جدید از برنامهٔ فعال.",
+        "Hide Plus when a group contains different applications." => "مخفی‌کردن دکمهٔ + وقتی گروه شامل چند برنامهٔ متفاوت است.",
+        "Hide Plus on a single tab when single-window tabs are enabled." => "مخفی‌کردن دکمهٔ + روی تک‌پنجره‌ها هنگام فعال بودن نمایش تک‌تب.",
+        "Show a button that closes the selected window." => "نمایش دکمهٔ × برای بستن پنجرهٔ انتخاب‌شده.",
+
+        // Behavior & Full Screen Mode & Alignment
+        "Full Screen Mode" => "حالت تمام‌صفحه و نوار تب",
+        "Tab bar mode" => "حالت نوار تب",
+        "Adaptive" => "آبشاری لبه (TidyTabs)",
+        "Always visible" => "همیشه نمایان (روی صفحه)",
+        "Open row" => "ردیف باز (بالای پنجره)",
+        "Use global setting" => "استفاده از تنظیم عمومی",
+        "Use the hover preferences below for single tabs and tabs at the screen edge." => "نمایش مخفی‌شونده در لبهٔ بالا با باز شدن آبشاری هنگام اشارهٔ ماوس.",
+        "Keep tabs visible, including when a window is maximized or fullscreen." => "نوار تب همیشه روی صفحه نمایان بماند، حتی در حالت تمام‌صفحه.",
+        "Start the active window below the tab row and leave the unused space open." => "شروع پنجرهٔ فعال در زیر ردیف تب و باز گذاشتن فضای کناری آن.",
+        "Tab bar alignment" => "چینش افقی نوار تب",
+        "Left" => "چپ",
+        "Center" => "وسط",
+        "Right" => "راست",
+        "Visibility and mouse" => "نمایش و رفتار ماوس",
+        "Show tabs on single windows" => "نمایش نوار تب برای تک‌پنجره",
+        "Hide a single tab until hover" => "مخفی‌شدن تک‌تب تا اشارهٔ ماوس",
+        "Hide tabs at the upper display edge until hover" => "مخفی‌شدن آبشاری در لبهٔ بالای صفحه تا اشارهٔ ماوس",
+        "Keep tabs visible beside adjacent windows" => "نمایان ماندن تب‌ها کنار پنجره‌های مجاور",
+        "Show live window previews on hover" => "نمایش پیش‌نمایش زنده با اشارهٔ ماوس",
+        "Show full captions on hover" => "نمایش عنوان کامل با اشارهٔ ماوس",
+        "Reorder tabs by dragging" => "مرتب‌سازی تب‌ها با کشیدن",
+        "Double-click to rename" => "تغییر نام با دوبار کلیک",
+        "Middle-click to close" => "بستن تب با کلیک وسط",
+        "Switch tabs when a file is dragged over them" => "فعال‌شدن تب هنگام کشیدن فایل",
+        "Show a tab bar for one window in any mode. Turn this off to remove the bar and its reserved space. Use Ctrl+Win+G to group two windows." => "نمایش نوار تب حتی برای یک پنجرهٔ تنها. با خاموش‌کردن آن، فضا و نوار برای تک‌پنجره حذف می‌شود. با Ctrl+Win+G دو پنجره را گروه‌بندی کنید.",
+        "In Adaptive mode, reveal a single tab when you point at it. Requires Show tabs on single windows." => "در حالت آبشاری لبه، تک‌تب را تا زمان اشارهٔ ماوس مخفی نگه می‌دارد (نیازمند روشن بودن «نمایش نوار تب برای تک‌پنجره»).",
+        "Turn on Show tabs on single windows to use this Adaptive preference." => "برای استفاده از این گزینه، ابتدا «نمایش نوار تب برای تک‌پنجره» را روشن کنید.",
+        "In Adaptive mode, peek at the top edge and cascade down on hover." => "در حالت آبشاری، لبهٔ بالایی را باریک نشان می‌دهد و با اشارهٔ ماوس به پایین باز می‌شود.",
+        "Keep the bar visible in Adaptive mode when another window is immediately above it." => "در حالت آبشاری، اگر پنجرهٔ دیگری بلافاصله بالای این پنجره باشد نوار تب همچنان نمایان بماند.",
+        "Show the unabridged title when you hover over a shortened tab label." => "نمایش عنوان کامل پنجره هنگام نگه داشتن ماوس روی عنوان کوتاه‌شدهٔ تب.",
+        "Show a live thumbnail when you hover over a tab." => "نمایش تصویر بندانگشتی زنده از پنجره هنگام اشارهٔ ماوس روی تب.",
+        "Drag a tab left or right to change its position in the group." => "کشیدن تب‌ها به چپ یا راست برای تغییر ترتیب آن‌ها در گروه.",
+        "Double-click the tab title to give the window a custom name." => "دوبار کلیک روی عنوان تب برای گذاشتن نام دلخواه روی پنجره.",
+        "Press the middle mouse button on a tab to close its window." => "فشردن کلیک وسط ماوس روی تب برای بستن پنجرهٔ مربوطه.",
+        "Hover over another tab during a file drag to switch to that window." => "هنگام کشیدن فایل روی تب دیگری مکث کنید تا به آن پنجره جابه‌جا شوید.",
+        "Use only when this Windows identifier consistently identifies the chosen Chrome profile." => "فقط زمانی فعال کنید که این شناسهٔ ویندوز همیشه به پروفایل انتخاب‌شدهٔ Chrome اشاره کند.",
+        "Choose the window's Chrome profile before adding it." => "پیش از افزودن این پنجره، ابتدا پروفایل Chrome آن را انتخاب کنید.",
+        "Installed apps could not be checked. Use Refresh to try again." => "بررسی برنامه‌های نصب‌شده انجام نشد. از «به‌روزرسانی» دوباره تلاش کنید.",
+
+        // Shortcuts page + SHORTCUTS actions
+        "Enable global shortcuts" => "فعال‌سازی میانبرهای سراسری",
+        "Use modifiers and a key, for example Ctrl+Win+PgDown." => "از کلیدهای ترکیبی همراه با یک کلید اصلی استفاده کنید، مانند Ctrl+Win+PgDown.",
+        "Action" => "عملیات",
+        "Shortcut" => "میانبر",
+        "Controls" => "کنترل‌ها",
+        "Unassigned" => "تعیین‌نشده",
+        "Registered in Windows" => "ثبت‌شده در ویندوز",
+        "Global shortcuts are off" => "میانبرهای سراسری خاموش است",
+        "Save" => "ذخیره",
+        "Reset" => "بازنشانی",
+        "Clear" => "پاک کردن",
+        "Restore the default shortcut" => "بازگرداندن میانبر پیش‌فرض",
+        "Enter modifiers and one supported key, such as Ctrl+Win+PgDown." => "کلیدهای ترکیبی و یک کلید معتبر وارد کنید، مانند Ctrl+Win+PgDown.",
+        "Windows reports this combination is already registered (1409)." => "ویندوز اعلام کرد این ترکیب کلید قبلاً ثبت شده است (خطای 1409).",
+        "Previous tab" => "تب قبلی",
+        "Next tab" => "تب بعدی",
+        "First tab" => "اولین تب",
+        "Last tab" => "آخرین تب",
+        "Rename tab" => "تغییر نام تب",
+        "New tab" => "تب جدید",
+        "Add ungrouped windows of this app" => "افزودن پنجره‌های بدون گروه این برنامه",
+        "Add all windows of this app" => "افزودن همهٔ پنجره‌های این برنامه",
+        "Close tab" => "بستن تب",
+        "Close other tabs" => "بستن تب‌های دیگر",
+        "Close group" => "بستن کل گروه",
+        "Close this app’s tabs" => "بستن تب‌های این برنامه",
+        "Move tab left" => "انتقال تب به چپ",
+        "Move tab right" => "انتقال تب به راست",
+        "Detach tab" => "جدا کردن تب",
+        "Detach all tabs" => "جدا کردن همهٔ تب‌ها",
+        "Extract this application" => "استخراج این برنامه",
+        "Split by application" => "تقسیم بر اساس برنامه",
+        "Use manual order" => "ترتیب دستی",
+        "Sort by window opening" => "مرتب‌سازی بر اساس زمان باز شدن",
+        "Sort by group joining" => "مرتب‌سازی بر اساس زمان ورود به گروه",
+        "Sort by application" => "مرتب‌سازی بر اساس برنامه",
+        "Sort by tab title" => "مرتب‌سازی بر اساس عنوان تب",
+        "Sort by inclusion rule" => "مرتب‌سازی بر اساس شرط عضویت",
+        "Sort ascending" => "مرتب‌سازی صعودی",
+        "Sort descending" => "مرتب‌سازی نزولی",
+        "Restore group position" => "بازیابی موقعیت گروه",
+        "Restore all group positions" => "بازیابی موقعیت همهٔ گروه‌ها",
+        "Group with another window" => "گروه‌بندی با پنجرهٔ دیگر",
+
+        // General page
+        "Language" => "زبان برنامه",
+        "Interface language" => "زبان رابط کاربری",
+        "Choose the language for settings and tab bar menus." => "زبان پنجرهٔ تنظیمات و منوهای نوار تب را انتخاب کنید.",
+        "Startup and tray" => "اجرا با ویندوز و سینی سیستم",
+        "Start with Windows" => "اجرا هنگام شروع ویندوز",
+        "Keep Window Weave in the system tray" => "نگهداری برنامه در آیکون کنار ساعت",
+        "With the clock icon off, open Start and choose Window Weave to reopen settings." => "با خاموش بودن آیکون کنار ساعت، برای باز کردن دوبارهٔ تنظیمات از منوی Start گزینهٔ Window Weave را باز کنید.",
+        "Exit Window Weave" => "خروج کامل از Window Weave",
+        "Updates" => "به‌روزرسانی",
+        "Check for updates automatically" => "بررسی خودکار به‌روزرسانی",
+        "Check now" => "بررسی اکنون",
+        "Not configured" => "پیکربندی نشده است",
+        "Checking for updates…" => "در حال بررسی به‌روزرسانی…",
+        "You have the latest version from this feed." => "شما آخرین نسخهٔ موجود را دارید.",
+        "Previously checked. Select Check now for the latest result." => "قبلاً بررسی شده است. برای نتیجهٔ جدید روی «بررسی اکنون» کلیک کنید.",
+        "Ready to check for updates." => "آمادهٔ بررسی به‌روزرسانی.",
+        "Diagnostics" => "عیب‌یابی و لاگ",
+        "Local logs include window identifiers and layout coordinates." => "گزارش‌های محلی شامل شناسهٔ پنجره‌ها و مختصات چیدمان هستند.",
+        "Open log folder" => "باز کردن پوشهٔ لاگ",
+        "Backup and reset" => "پشتیبان‌گیری و بازنشانی",
+        "Save a JSON backup of your preferences, shortcuts, groups, and tab names." => "ذخیرهٔ نسخهٔ پشتیبان JSON از تنظیمات، میانبرها، گروه‌ها و نام تب‌ها.",
+        "Export settings" => "خروجی گرفتن از تنظیمات",
+        "Import settings" => "وارد کردن تنظیمات",
+        "Reset all settings" => "بازنشانی همهٔ تنظیمات",
+        "Replace current settings?" => "جایگزینی تنظیمات فعلی؟",
+        "Window Weave will save a recovery copy of your current settings before applying this backup." => "برنامه پیش از اعمال فایل پشتیبان، یک نسخهٔ بازیابی از تنظیمات فعلی شما ذخیره می‌کند.",
+        "Replace settings" => "جایگزینی تنظیمات",
+        "The log folder could not be opened." => "باز کردن پوشهٔ لاگ ممکن نشد.",
+        "Choose a Windows application with an .exe extension." => "یک برنامهٔ ویندوز با پسوند .exe انتخاب کنید.",
+
+        // Chrome profile dialog
+        "Chrome profile" => "پروفایل Chrome",
+        "Choose a profile from this folder" => "یک پروفایل از این پوشه انتخاب کنید",
+        "Chrome user data folder" => "پوشهٔ داده‌های کاربر Chrome",
+        "Profile directory" => "مسیر پوشهٔ پروفایل",
+        "Profile label" => "نام پروفایل",
+        "Remember this Windows profile identifier" => "به خاطر سپردن شناسهٔ ویندوزی این پروفایل",
+        "Use profile" => "استفاده از پروفایل",
+        "Use automatic detection" => "تشخیص خودکار",
+
+        // Context / Three-dots menu
+        "Select Chrome profile" => "انتخاب پروفایل Chrome",
+        "Active tab opacity" => "شفافیت تب فعال",
+        "Inactive tab opacity" => "شفافیت تب غیرفعال",
+        "Hover opacity" => "شفافیت هنگام اشاره",
+        "Max tab width" => "حداکثر عرض تب",
+        "Show new tab button (+)" => "نمایش دکمهٔ +",
+        "Hide + for mixed applications" => "مخفی‌کردن + در گروه ترکیبی",
+        "Hide + for a single tab" => "مخفی‌کردن + برای تک‌تب",
+        "Show close tab button (×)" => "نمایش دکمهٔ ×",
+        "Close more" => "گزینه‌های بستن",
+        "Group actions" => "مدیریت گروه",
+        "Save this group" => "ذخیرهٔ این گروه",
+        "Auto-group this application" => "گروه‌بندی خودکار این برنامه",
+        "Edit saved group" => "ویرایش گروه ذخیره‌شده",
+        "Restore position" => "بازیابی موقعیت",
+        "Sort tabs" => "مرتب‌سازی تب‌ها",
+        "Sort by opening time" => "بر اساس زمان باز شدن",
+        "Sort by title" => "بر اساس عنوان",
+        "Sort by inclusion rules" => "بر اساس قواعد عضویت",
+        "Ascending order" => "صعودی",
+        "Descending order" => "نزولی",
+        "Exclude this application" => "مستثنا کردن این برنامه",
+        "Settings" => "تنظیمات",
+        "Open Window Weave" => "باز کردن Window Weave",
+        "Exit" => "خروج",
+
+        _ => text,
+    }
+}
+
+fn german(text: &'static str) -> &'static str {
+    match text {
+        "Workspace" => "Arbeitsbereich",
+        "Suggested groups" => "Vorgeschlagene Gruppen",
+        "Saved groups" => "Gespeicherte Gruppen",
+        "Exceptions" => "Ausnahmen",
+        "Appearance" => "Darstellung",
+        "Behavior" => "Verhalten",
+        "Shortcuts" => "Tastenkürzel",
+        "General" => "Allgemein",
+        "Language" => "Sprache",
+        "Interface language" => "Oberflächensprache",
+        "Choose the language for settings and tab bar menus." => "Wählen Sie die Sprache für Einstellungen und Tab-Menüs.",
+        "Startup and tray" => "Autostart und Infobereich",
+        "Start with Windows" => "Mit Windows starten",
+        "Keep Window Weave in the system tray" => "Window Weave im Infobereich behalten",
+        "With the clock icon off, open Start and choose Window Weave to reopen settings." => "Wenn das Symbol aus ist, öffnen Sie Window Weave über das Startmenü.",
+        "Exit Window Weave" => "Window Weave beenden",
+        "Updates" => "Aktualisierungen",
+        "Check for updates automatically" => "Automatisch nach Updates suchen",
+        "Check now" => "Jetzt prüfen",
+        "Not configured" => "Nicht konfiguriert",
+        "Diagnostics" => "Diagnose",
+        "Open log folder" => "Protokollordner öffnen",
+        "Backup and reset" => "Sicherung und Zurücksetzen",
+        "Export settings" => "Einstellungen exportieren",
+        "Import settings" => "Einstellungen importieren",
+        "Reset all settings" => "Alle Einstellungen zurücksetzen",
+        "Full Screen Mode" => "Vollbild-Modus",
+        "Tab bar alignment" => "Ausrichtung der Tableiste",
+        "Left" => "Links",
+        "Center" => "Mitte",
+        "Right" => "Rechts",
+        "Adaptive" => "Kaskade am Rand (TidyTabs)",
+        "Always visible" => "Immer sichtbar",
+        "Open row" => "Offene Zeile",
+        "Use global setting" => "Globale Einstellung",
+        "Keep tabs visible beside adjacent windows" => "Tabs neben angrenzenden Fenstern sichtbar halten",
+        "Tab appearance" => "Tab-Darstellung",
+        "Tab buttons" => "Tab-Schaltflächen",
+        "Always allow tabs" => "Tabs immer erlauben",
+        "Exclude from tabs" => "Von Tabs ausschließen",
+        "Add rule" => "Regel hinzufügen",
+        "No rules" => "Keine Regeln",
+        "Enable global shortcuts" => "Globale Tastenkürzel aktivieren",
+        "Action" => "Aktion",
+        "Shortcut" => "Tastenkürzel",
+        "Controls" => "Steuerung",
+        "Edit" => "Bearbeiten",
+        "Clear" => "Leeren",
+        "Reset" => "Zurücksetzen",
+        "Save" => "Speichern",
+        "Cancel" => "Abbrechen",
+        "Unassigned" => "Nicht zugewiesen",
+        "Settings" => "Einstellungen",
+        "Open Window Weave" => "Window Weave öffnen",
+        "Exit" => "Beenden",
+        _ => text,
+    }
+}
+
+fn french(text: &'static str) -> &'static str {
+    match text {
+        "Workspace" => "Espace de travail",
+        "Suggested groups" => "Groupes suggérés",
+        "Saved groups" => "Groupes enregistrés",
+        "Exceptions" => "Exceptions",
+        "Appearance" => "Apparence",
+        "Behavior" => "Comportement",
+        "Shortcuts" => "Raccourcis",
+        "General" => "Général",
+        "Language" => "Langue",
+        "Interface language" => "Langue de l’interface",
+        "Choose the language for settings and tab bar menus." => "Choisissez la langue des paramètres et des menus d’onglets.",
+        "Startup and tray" => "Démarrage et zone de notification",
+        "Start with Windows" => "Lancer avec Windows",
+        "Keep Window Weave in the system tray" => "Garder Window Weave dans la zone de notification",
+        "With the clock icon off, open Start and choose Window Weave to reopen settings." => "Si l’icône est masquée, ouvrez Window Weave depuis le menu Démarrer.",
+        "Exit Window Weave" => "Quitter Window Weave",
+        "Updates" => "Mises à jour",
+        "Check for updates automatically" => "Vérifier les mises à jour automatiquement",
+        "Check now" => "Vérifier maintenant",
+        "Not configured" => "Non configuré",
+        "Diagnostics" => "Diagnostics",
+        "Open log folder" => "Ouvrir le dossier des journaux",
+        "Backup and reset" => "Sauvegarde et réinitialisation",
+        "Export settings" => "Exporter les paramètres",
+        "Import settings" => "Importer les paramètres",
+        "Reset all settings" => "Réinitialiser tous les paramètres",
+        "Full Screen Mode" => "Mode plein écran",
+        "Tab bar alignment" => "Alignement de la barre d’onglets",
+        "Left" => "Gauche",
+        "Center" => "Centre",
+        "Right" => "Droite",
+        "Adaptive" => "Cascade au bord (TidyTabs)",
+        "Always visible" => "Toujours visible",
+        "Open row" => "Ligne ouverte",
+        "Use global setting" => "Paramètre global",
+        "Keep tabs visible beside adjacent windows" => "Garder les onglets visibles près des fenêtres adjacentes",
+        "Tab appearance" => "Apparence des onglets",
+        "Tab buttons" => "Boutons des onglets",
+        "Always allow tabs" => "Toujours autoriser les onglets",
+        "Exclude from tabs" => "Exclure des onglets",
+        "Add rule" => "Ajouter une règle",
+        "No rules" => "Aucune règle",
+        "Enable global shortcuts" => "Activer les raccourcis globaux",
+        "Action" => "Action",
+        "Shortcut" => "Raccourci",
+        "Controls" => "Contrôles",
+        "Edit" => "Modifier",
+        "Clear" => "Effacer",
+        "Reset" => "Réinitialiser",
+        "Save" => "Enregistrer",
+        "Cancel" => "Annuler",
+        "Unassigned" => "Non attribué",
+        "Settings" => "Paramètres",
+        "Open Window Weave" => "Ouvrir Window Weave",
+        "Exit" => "Quitter",
+        _ => text,
+    }
+}
+
+fn spanish(text: &'static str) -> &'static str {
+    match text {
+        "Workspace" => "Espacio de trabajo",
+        "Suggested groups" => "Grupos sugeridos",
+        "Saved groups" => "Grupos guardados",
+        "Exceptions" => "Excepciones",
+        "Appearance" => "Apariencia",
+        "Behavior" => "Comportamiento",
+        "Shortcuts" => "Atajos",
+        "General" => "General",
+        "Language" => "Idioma",
+        "Interface language" => "Idioma de la interfaz",
+        "Choose the language for settings and tab bar menus." => "Elige el idioma de la configuración y los menús de pestañas.",
+        "Startup and tray" => "Inicio y bandeja",
+        "Start with Windows" => "Iniciar con Windows",
+        "Keep Window Weave in the system tray" => "Mantener Window Weave en la bandeja del sistema",
+        "With the clock icon off, open Start and choose Window Weave to reopen settings." => "Si el icono está oculto, abre Window Weave desde el menú Inicio.",
+        "Exit Window Weave" => "Salir de Window Weave",
+        "Updates" => "Actualizaciones",
+        "Check for updates automatically" => "Buscar actualizaciones automáticamente",
+        "Check now" => "Buscar ahora",
+        "Not configured" => "Sin configurar",
+        "Diagnostics" => "Diagnóstico",
+        "Open log folder" => "Abrir carpeta de registros",
+        "Backup and reset" => "Copia de seguridad y restablecimiento",
+        "Export settings" => "Exportar configuración",
+        "Import settings" => "Importar configuración",
+        "Reset all settings" => "Restablecer configuración",
+        "Full Screen Mode" => "Modo pantalla completa",
+        "Tab bar alignment" => "Alineación de la barra de pestañas",
+        "Left" => "Izquierda",
+        "Center" => "Centro",
+        "Right" => "Derecha",
+        "Adaptive" => "Cascada en el borde (TidyTabs)",
+        "Always visible" => "Siempre visible",
+        "Open row" => "Fila abierta",
+        "Use global setting" => "Usar ajuste global",
+        "Keep tabs visible beside adjacent windows" => "Mantener pestañas visibles junto a ventanas adyacentes",
+        "Tab appearance" => "Apariencia de pestañas",
+        "Tab buttons" => "Botones de pestañas",
+        "Always allow tabs" => "Permitir pestañas siempre",
+        "Exclude from tabs" => "Excluir de las pestañas",
+        "Add rule" => "Añadir regla",
+        "No rules" => "Sin reglas",
+        "Enable global shortcuts" => "Activar atajos globales",
+        "Action" => "Acción",
+        "Shortcut" => "Atajo",
+        "Controls" => "Controles",
+        "Edit" => "Editar",
+        "Clear" => "Limpiar",
+        "Reset" => "Restablecer",
+        "Save" => "Guardar",
+        "Cancel" => "Cancelar",
+        "Unassigned" => "Sin asignar",
+        "Settings" => "Configuración",
+        "Open Window Weave" => "Abrir Window Weave",
+        "Exit" => "Salir",
+        _ => text,
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::model::SHORTCUTS;
+
+    #[test]
+    fn persian_covers_shortcuts_and_core_controls() {
+        for (_, title, _) in SHORTCUTS {
+            let translated = tr(Language::Persian, title);
+            assert_ne!(translated, *title, "missing Persian shortcut translation for {title}");
+        }
+        for key in [
+            "Check now",
+            "Hide a single tab until hover",
+            "Maximum tab width",
+            "Drag preview width",
+            "Always allow tabs",
+            "Exclude from tabs",
+            "Add rule",
+            "No rules",
+            "Enable global shortcuts",
+            "Unassigned",
+            "Keep the bar visible in Adaptive mode when another window is immediately above it.",
+            "Show a tab bar for one window in any mode. Turn this off to remove the bar and its reserved space. Use Ctrl+Win+G to group two windows.",
+            "Show a plus button that opens another window of the selected app.",
+            "Choose the window's Chrome profile before adding it.",
+            "Use only when this Windows identifier consistently identifies the chosen Chrome profile.",
+            "Maximum title length",
+            "Max title length",
+            "Unlimited",
+            "Truncate displayed tab titles after this many characters (0 keeps full title).",
+            "Match by",
+            "Tab name",
+            "Custom tab name",
+            "Rename",
+            "Smart (path or update)",
+            "App name",
+            "Exact path",
+            "Smart (custom / title)",
+            "Window title / location",
+            "Smart (app + title)",
+            "Tab priority & saved names",
+            "Load saved / open tabs",
+            "Add open tab",
+            "Restart as Administrator",
+            "Running as Administrator",
+            "Some apps run as Administrator. Windows blocks grouping or resizing them until Window Weave also runs as Administrator.",
+        ] {
+            assert_ne!(tr(Language::Persian, key), key, "missing Persian translation for {key}");
+        }
+        assert!(tr_open_windows(Language::Persian, 12).contains("12"));
+        assert!(tr_app_build(Language::Persian, "0.1.7", "release").contains("0.1.7"));
+    }
+}
