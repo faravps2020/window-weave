@@ -35,5 +35,5 @@ Name: "{autoprograms}\Window Weave"; Filename: "{app}\{#AppExe}"; WorkingDir: "{
 Root: HKCU; Subkey: "Software\Microsoft\Windows\CurrentVersion\Run"; ValueType: none; ValueName: "Window Weave"; Flags: uninsdeletevalue
 
 [Run]
-Filename: "{app}\{#AppExe}"; Parameters: "--sync-startup"; WorkingDir: "{app}"; Flags: runasoriginaluser waituntilterminated
-Filename: "{app}\{#AppExe}"; Description: "Launch Window Weave"; WorkingDir: "{app}"; Flags: postinstall nowait skipifsilent runasoriginaluser
+Filename: "{app}\{#AppExe}"; Parameters: "--sync-startup"; WorkingDir: "{app}"; Flags: shellexec runasoriginaluser waituntilterminated
+Filename: "{app}\{#AppExe}"; Description: "Launch Window Weave"; WorkingDir: "{app}"; Flags: postinstall nowait skipifsilent shellexec runasoriginaluser
