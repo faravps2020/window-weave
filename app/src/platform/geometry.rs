@@ -114,7 +114,10 @@ unsafe fn outer_for_visual(window: WindowId, target: Bounds) -> Bounds {
 
 pub fn uses_custom_gpu_frame(window: &Window) -> bool {
     window.class.starts_with("Chrome_WidgetWin_")
-        || matches!(window.class.as_str(), "ApplicationFrameWindow" | "WinUIDesktopWin32WindowClass")
+        || matches!(
+            window.class.as_str(),
+            "ApplicationFrameWindow" | "WinUIDesktopWin32WindowClass" | "Tauri Window"
+        )
 }
 
 /// Schedules an asynchronous repaint after restoring a minimized or maximized window

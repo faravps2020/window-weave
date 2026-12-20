@@ -172,33 +172,45 @@ impl App {
                 } else {
                     tr_wrapped(ui, lang, "Enable the group and the inclusion rules you want it to use.", 13.0, MUTED);
                 }
-                ui.horizontal_wrapped(|ui| {
-                    ui.horizontal(|ui| {
-                        tr_label(ui, lang, "Name", 13.5, INK, false);
-                        changed |= editable_title(ui, lang, &mut group.name, "Group name", 180.0);
+                egui::Grid::new(("group_meta_grid", group.id))
+                    .num_columns(2)
+                    .spacing([12.0, 8.0])
+                    .min_row_height(28.0)
+                    .show(ui, |ui| {
+                        ui.spacing_mut().interact_size.y = 26.0;
+                        ui.with_layout(egui::Layout::left_to_right(egui::Align::Center), |ui| {
+                            tr_label(ui, lang, "Name", 13.5, INK, false);
+                        });
+                        ui.with_layout(egui::Layout::left_to_right(egui::Align::Center), |ui| {
+                            changed |= editable_title(ui, lang, &mut group.name, "Group name", 180.0);
+                            tr_combo(ui, "order", Some(190.0), tr(lang, group.sort.label()), |ui| {
+                                for value in Sort::ALL {
+                                    if tr_selectable(ui, group.sort == value, tr(lang, value.label())).clicked() {
+                                        group.sort = value;
+                                        changed = true;
+                                    }
+                                }
+                            });
+                            changed |= tr_checkbox(ui, lang, &mut group.descending, "Descending").changed();
+                        });
+                        ui.end_row();
+
+                        ui.with_layout(egui::Layout::left_to_right(egui::Align::Center), |ui| {
+                            tr_label(ui, lang, "Tab bar mode", 13.5, INK, false);
+                        });
+                        let mode_label = |mode: Option<Mode>| tr(lang, mode.map_or("Use global setting", Mode::label));
+                        ui.with_layout(egui::Layout::left_to_right(egui::Align::Center), |ui| {
+                            tr_combo(ui, "group_tab_bar_mode", Some(190.0), mode_label(group.tab_bar_mode), |ui| {
+                                for mode in std::iter::once(None).chain(Mode::ALL.map(Some)) {
+                                    if tr_selectable(ui, group.tab_bar_mode == mode, mode_label(mode)).clicked() {
+                                        group.tab_bar_mode = mode;
+                                        changed = true;
+                                    }
+                                }
+                            });
+                        });
+                        ui.end_row();
                     });
-                    tr_combo(ui, "order", Some(190.0), tr(lang, group.sort.label()), |ui| {
-                        for value in Sort::ALL {
-                            if tr_selectable(ui, group.sort == value, tr(lang, value.label())).clicked() {
-                                group.sort = value;
-                                changed = true;
-                            }
-                        }
-                    });
-                    changed |= tr_checkbox(ui, lang, &mut group.descending, "Descending").changed();
-                });
-                ui.horizontal_wrapped(|ui| {
-                    tr_label(ui, lang, "Tab bar mode", 13.5, INK, false);
-                    let mode_label = |mode: Option<Mode>| tr(lang, mode.map_or("Use global setting", Mode::label));
-                    tr_combo(ui, "group_tab_bar_mode", Some(200.0), mode_label(group.tab_bar_mode), |ui| {
-                        for mode in std::iter::once(None).chain(Mode::ALL.map(Some)) {
-                            if tr_selectable(ui, group.tab_bar_mode == mode, mode_label(mode)).clicked() {
-                                group.tab_bar_mode = mode;
-                                changed = true;
-                            }
-                        }
-                    });
-                });
                 let mut proposed = group.position;
                 let mut has_position = proposed.is_some();
                 let mut position_changed = tr_checkbox(ui, lang, &mut has_position, "Set default position").changed();
@@ -251,56 +263,68 @@ impl App {
                         tr_wrapped(ui, lang, "Load saved Chrome profiles or open files (such as Excel workbooks) to reorder their tab priority with ↑/↓.", 12.5, MUTED);
                     } else {
                         let total_items = group.priority_order.len();
+                        let card_outer_w = ui.available_width();
                         for (idx, item) in group.priority_order.iter().enumerate() {
                             let is_editing = self.priority_draft.as_ref().is_some_and(|(g, i, _)| *g == gid && *i == idx);
                             let tag = item.match_title.as_deref()
                                 .map(|_| tr(lang, "Title"))
                                 .unwrap_or_else(|| if item.key.starts_with("chrome:") { tr(lang, "Profile") } else { tr(lang, "App") });
                             ui.push_id(("prio", gid, idx), |ui| {
+                                ui.set_max_width(card_outer_w);
                                 egui::Frame::new()
                                     .fill(Color32::from_rgb(20, 31, 35))
                                     .stroke(Stroke::new(1.0_f32, LINE))
                                     .corner_radius(6.0)
                                     .inner_margin(Margin::symmetric(8, 6))
                                     .show(ui, |ui| {
-                                        ui.horizontal(|ui| {
-                                            if move_button(ui, lang, true, idx > 0).clicked() { priority_op = Some(PriorityOp::Move(gid, idx, -1)); }
-                                            if move_button(ui, lang, false, idx + 1 < total_items).clicked() { priority_op = Some(PriorityOp::Move(gid, idx, 1)); }
-                                            if is_editing {
-                                                if let Some((_, _, draft)) = &mut self.priority_draft {
-                                                    let field_id = ui.make_persistent_id(("prio_edit", gid, idx));
-                                                    let field_w = (ui.available_width() - 148.0).max(110.0);
-                                                    let response = ui.add(egui::TextEdit::singleline(draft).id(field_id).desired_width(field_w));
-                                                    if self.priority_draft_focus {
-                                                        response.request_focus();
-                                                        self.priority_draft_focus = false;
+                                        let row_w = (card_outer_w - 18.0).max(180.0);
+                                        ui.allocate_ui_with_layout(
+                                            Vec2::new(row_w, 28.0),
+                                            egui::Layout::left_to_right(egui::Align::Center),
+                                            |ui| {
+                                                ui.set_min_width(row_w);
+                                                ui.set_max_width(row_w);
+                                                if move_button(ui, lang, true, idx > 0).clicked() { priority_op = Some(PriorityOp::Move(gid, idx, -1)); }
+                                                if move_button(ui, lang, false, idx + 1 < total_items).clicked() { priority_op = Some(PriorityOp::Move(gid, idx, 1)); }
+                                                if is_editing {
+                                                    if let Some((_, _, draft)) = &mut self.priority_draft {
+                                                        let gap = ui.spacing().item_spacing.x;
+                                                        let field_w = (ui.available_width() - (64.0 + 70.0 + gap * 2.0)).max(80.0);
+                                                        let field_id = ui.make_persistent_id(("prio_edit", gid, idx));
+                                                        let response = ui.add(egui::TextEdit::singleline(draft).id(field_id).desired_width(field_w));
+                                                        if self.priority_draft_focus {
+                                                            response.request_focus();
+                                                            self.priority_draft_focus = false;
+                                                        }
+                                                        let enter = response.lost_focus() && ui.input(|input| input.key_pressed(egui::Key::Enter));
+                                                        let esc = ui.input(|input| input.key_pressed(egui::Key::Escape));
+                                                        if enter || tr_button_sized(ui, [64.0, 28.0], lang, "Save").clicked() {
+                                                            priority_op = Some(PriorityOp::Rename(gid, idx, draft.clone()));
+                                                            self.priority_draft = None;
+                                                        } else if esc || tr_button_sized(ui, [70.0, 28.0], lang, "Cancel").clicked() {
+                                                            self.priority_draft = None;
+                                                        }
                                                     }
-                                                    let enter = response.lost_focus() && ui.input(|input| input.key_pressed(egui::Key::Enter));
-                                                    let esc = ui.input(|input| input.key_pressed(egui::Key::Escape));
-                                                    if enter || tr_button_sized(ui, [64.0, 28.0], lang, "Save").clicked() {
-                                                        priority_op = Some(PriorityOp::Rename(gid, idx, draft.clone()));
-                                                        self.priority_draft = None;
-                                                    } else if esc || tr_button_sized(ui, [70.0, 28.0], lang, "Cancel").clicked() {
-                                                        self.priority_draft = None;
-                                                    }
+                                                } else {
+                                                    ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                                                        if tr_button_sized(ui, [76.0, 28.0], lang, "Remove").clicked() {
+                                                            priority_op = Some(PriorityOp::Remove(gid, idx));
+                                                        }
+                                                        if tr_button_sized(ui, [76.0, 28.0], lang, "Rename").clicked() {
+                                                            self.priority_draft = Some((gid, idx, item.label.clone()));
+                                                            self.priority_draft_focus = true;
+                                                        }
+                                                        ui.add_sized([52.0, 28.0], egui::Label::new(RichText::new(tag).size(12.0).color(MUTED)));
+                                                        let text_w = ui.available_width().max(40.0);
+                                                        ui.allocate_ui_with_layout(Vec2::new(text_w, 28.0), egui::Layout::left_to_right(egui::Align::Center), |ui| {
+                                                            ui.set_min_width(text_w);
+                                                            ui.set_max_width(text_w);
+                                                            bounded_title(ui, &item.label, 14.0, INK, false).on_hover_text(&item.label);
+                                                        });
+                                                    });
                                                 }
-                                            } else {
-                                                let text_w = (ui.available_width() - 224.0).max(80.0);
-                                                ui.allocate_ui_with_layout(Vec2::new(text_w, 28.0), egui::Layout::left_to_right(egui::Align::Center), |ui| {
-                                                    ui.set_min_width(text_w);
-                                                    ui.set_max_width(text_w);
-                                                    bounded_title(ui, &item.label, 14.0, INK, false).on_hover_text(&item.label);
-                                                });
-                                                ui.add_sized([52.0, 28.0], egui::Label::new(RichText::new(tag).size(12.0).color(MUTED)));
-                                                if tr_button_sized(ui, [76.0, 28.0], lang, "Rename").clicked() {
-                                                    self.priority_draft = Some((gid, idx, item.label.clone()));
-                                                    self.priority_draft_focus = true;
-                                                }
-                                                if tr_button_sized(ui, [76.0, 28.0], lang, "Remove").clicked() {
-                                                    priority_op = Some(PriorityOp::Remove(gid, idx));
-                                                }
-                                            }
-                                        });
+                                            },
+                                        );
                                     });
                             });
                         }
@@ -379,6 +403,7 @@ impl App {
             let mut reorder_action: Option<(usize, isize)> = None;
             let mut remove_action: Option<usize> = None;
             let mut update_action: Option<(usize, Option<String>, MemberMatch, MemberLabel)> = None;
+            let card_outer_w = ui.available_width();
             for (index, member) in members.iter().enumerate() {
                 let (live_window, is_admin) = &member_rows[index];
                 let status = if live_window.is_some() { tr(lang, "Open") } else { tr(lang, "Closed") };
@@ -386,58 +411,68 @@ impl App {
                     .unwrap_or_else(|| member.name.clone().unwrap_or_else(|| member.title.clone()));
                 let editing_row = self.member_draft.as_ref().is_some_and(|(row, _)| *row == index);
                 ui.push_id(index, |ui| {
+                    ui.set_max_width(card_outer_w);
                     egui::Frame::new()
                         .fill(Color32::from_rgb(20, 31, 35))
                         .stroke(Stroke::new(1.0_f32, LINE))
                         .corner_radius(6.0)
                         .inner_margin(Margin::symmetric(10, 8))
                         .show(ui, |ui| {
-                            ui.horizontal(|ui| {
-                                if move_button(ui, lang, true, index > 0).clicked() { reorder_action = Some((index, -1)); }
-                                if move_button(ui, lang, false, index + 1 < total_members).clicked() { reorder_action = Some((index, 1)); }
-                                if editing_row {
-                                    if let Some((_, draft)) = &mut self.member_draft {
-                                        let field_id = ui.make_persistent_id(("member_edit", group, index));
-                                        let field_w = (ui.available_width() - 216.0).max(110.0);
-                                        let response = ui.add(egui::TextEdit::singleline(draft).id(field_id).desired_width(field_w).hint_text("Tab name"));
-                                        if self.member_draft_focus {
-                                            response.request_focus();
-                                            self.member_draft_focus = false;
+                            let row_w = (card_outer_w - 22.0).max(200.0);
+                            ui.allocate_ui_with_layout(
+                                Vec2::new(row_w, 28.0),
+                                egui::Layout::left_to_right(egui::Align::Center),
+                                |ui| {
+                                    ui.set_min_width(row_w);
+                                    ui.set_max_width(row_w);
+                                    if move_button(ui, lang, true, index > 0).clicked() { reorder_action = Some((index, -1)); }
+                                    if move_button(ui, lang, false, index + 1 < total_members).clicked() { reorder_action = Some((index, 1)); }
+                                    if editing_row {
+                                        if let Some((_, draft)) = &mut self.member_draft {
+                                            let gap = ui.spacing().item_spacing.x;
+                                            let field_w = (ui.available_width() - (64.0 + 62.0 + 70.0 + gap * 3.0)).max(80.0);
+                                            let field_id = ui.make_persistent_id(("member_edit", group, index));
+                                            let response = ui.add(egui::TextEdit::singleline(draft).id(field_id).desired_width(field_w).hint_text("Tab name"));
+                                            if self.member_draft_focus {
+                                                response.request_focus();
+                                                self.member_draft_focus = false;
+                                            }
+                                            let enter = response.lost_focus() && ui.input(|input| input.key_pressed(egui::Key::Enter));
+                                            let esc = ui.input(|input| input.key_pressed(egui::Key::Escape));
+                                            if enter || tr_button_sized(ui, [64.0, 28.0], lang, "Save").clicked() {
+                                                update_action = Some((index, Some(draft.clone()), member.match_mode, member.label_mode));
+                                                self.member_draft = None;
+                                            } else if tr_button_sized(ui, [62.0, 28.0], lang, "Clear").clicked() {
+                                                update_action = Some((index, None, member.match_mode, member.label_mode));
+                                                self.member_draft = None;
+                                            } else if esc || tr_button_sized(ui, [70.0, 28.0], lang, "Cancel").clicked() {
+                                                self.member_draft = None;
+                                            }
                                         }
-                                        let enter = response.lost_focus() && ui.input(|input| input.key_pressed(egui::Key::Enter));
-                                        let esc = ui.input(|input| input.key_pressed(egui::Key::Escape));
-                                        if enter || tr_button_sized(ui, [64.0, 28.0], lang, "Save").clicked() {
-                                            update_action = Some((index, Some(draft.clone()), member.match_mode, member.label_mode));
-                                            self.member_draft = None;
-                                        } else if tr_button_sized(ui, [62.0, 28.0], lang, "Clear").clicked() {
-                                            update_action = Some((index, None, member.match_mode, member.label_mode));
-                                            self.member_draft = None;
-                                        } else if esc || tr_button_sized(ui, [70.0, 28.0], lang, "Cancel").clicked() {
-                                            self.member_draft = None;
-                                        }
+                                    } else {
+                                        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                                            if tr_button_sized(ui, [76.0, 28.0], lang, "Remove").clicked() {
+                                                remove_action = Some(index);
+                                            }
+                                            if tr_button_sized(ui, [76.0, 28.0], lang, "Rename").clicked() {
+                                                self.member_draft = Some((index, shown_title.clone()));
+                                                self.member_draft_focus = true;
+                                            }
+                                            ui.add_sized([50.0, 28.0], egui::Label::new(RichText::new(status).size(12.5).color(MUTED)));
+                                            if *is_admin {
+                                                ui.add_sized([48.0, 28.0], egui::Label::new(RichText::new("Admin").size(12.0).color(WARNING)))
+                                                    .on_hover_text(tr(lang, "Runs as Administrator"));
+                                            }
+                                            let width = ui.available_width().max(40.0);
+                                            ui.allocate_ui_with_layout(Vec2::new(width, 28.0), egui::Layout::left_to_right(egui::Align::Center), |ui| {
+                                                ui.set_min_width(width);
+                                                ui.set_max_width(width);
+                                                bounded_title(ui, &shown_title, 14.0, INK, false).on_hover_text(&shown_title);
+                                            });
+                                        });
                                     }
-                                } else {
-                                    let admin_w = if *is_admin { 54.0 } else { 0.0 };
-                                    let width = (ui.available_width() - (226.0 + admin_w)).max(70.0);
-                                    ui.allocate_ui_with_layout(Vec2::new(width, 28.0), egui::Layout::left_to_right(egui::Align::Center), |ui| {
-                                        ui.set_min_width(width);
-                                        ui.set_max_width(width);
-                                        bounded_title(ui, &shown_title, 14.0, INK, false).on_hover_text(&shown_title);
-                                    });
-                                    if *is_admin {
-                                        ui.add_sized([48.0, 28.0], egui::Label::new(RichText::new("Admin").size(12.0).color(WARNING)))
-                                            .on_hover_text(tr(lang, "Runs as Administrator"));
-                                    }
-                                    ui.add_sized([50.0, 28.0], egui::Label::new(RichText::new(status).size(12.5).color(MUTED)));
-                                    if tr_button_sized(ui, [76.0, 28.0], lang, "Rename").clicked() {
-                                        self.member_draft = Some((index, shown_title.clone()));
-                                        self.member_draft_focus = true;
-                                    }
-                                    if tr_button_sized(ui, [76.0, 28.0], lang, "Remove").clicked() {
-                                        remove_action = Some(index);
-                                    }
-                                }
-                            });
+                                },
+                            );
                             ui.add_space(5.0);
                             egui::Grid::new(("member_opts", group, index))
                                 .num_columns(4)

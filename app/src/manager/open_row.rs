@@ -553,6 +553,17 @@ mod geometry_tests {
         assert!(!chrome_target.maximized);
         assert_eq!(chrome_target.y, height);
         assert_eq!(chrome_target.height, 1040 - height);
+
+        let termifai = Window {
+            exe: r"C:\Program Files\Termifai\termifai.exe".into(),
+            class: "Tauri Window".into(),
+            ..chrome
+        };
+        let (_, _, termifai_target, termifai_was_max) = open_row_bounds(&termifai, None, false).unwrap();
+        assert!(termifai_was_max);
+        assert!(!termifai_target.maximized);
+        assert_eq!(termifai_target.y, height);
+        assert_eq!(termifai_target.height, 1040 - height);
     }
 
     #[test]

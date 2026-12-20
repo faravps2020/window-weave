@@ -3,7 +3,16 @@
 > [!NOTE]
 > **Post-development packaging reminder:** After finishing active development and bug fixes for Window Weave, move the portable **Inno Setup 7.1.1** directory (`app/target/release-tools/inno`) to `D:\E.S Programing Software\Inno Setup 7.1.1` so it can be reused across other projects, and update any local packaging scripts to reference that path.
 
-## Resume Checkpoint & Architecture (0.1.11)
+## Resume Checkpoint & Architecture (0.1.12)
+
+If a session resumes after a quota/token window pause, the modular source tree and current build status live here:
+
+- **0.1.12 key changes:**
+  1. **Termifai (`Tauri Window`) maximized Open-row top bar fix (`platform/geometry.rs`, `manager/open_row.rs`):** Added `"Tauri Window"` to `uses_custom_gpu_frame`, switching Tauri/WebView2 windows to unclipped restored placement below the Open-row strip instead of slicing their custom header (`Hosts`, `Local Terminal`, `- □ ×`) via `SetWindowRgn`.
+  2. **Chrome priority list right-edge staircase overflow fix (`ui/pages.rs`):** Replaced under-reserved width math with strict `card_outer_w` pinning and `Layout::right_to_left(Align::Center)` for right-side controls (`Remove`, `Rename`, `Profile`/`Open`/`Admin`) in both `Tab priority & saved names` and `Edit members`.
+  3. **Saved group metadata alignment (`ui/pages.rs`):** Laid out `Name`, group name, sort combo, `Descending`, and `Tab bar mode` in a uniform `egui::Grid` (`min_row_height(28.0)`, `interact_size.y = 26.0`, vertically centered).
+
+## Previous Checkpoint (0.1.11)
 
 If a session resumes after a quota/token window pause, the modular source tree and current build status live here:
 

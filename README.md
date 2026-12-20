@@ -49,8 +49,8 @@ Organize desktop applications, browser profiles, File Explorer folders, Office d
 Download the latest CI-built Windows x64 executable or portable ZIP directly from **[GitHub Releases](https://github.com/faravps2020/window-weave/releases/latest)**:
 
 - **`window-weave.exe`** — Single standalone static-CRT executable (no installer or VC++ redistributable required).
-- **`Window-Weave-0.1.11-x64-portable.zip`** — Portable package containing `window-weave.exe` and documentation.
-- **`Window-Weave-0.1.11-x64-Setup.exe`** — Optional Windows installer (when attached to the release).
+- **`Window-Weave-0.1.12-x64-portable.zip`** — Portable package containing `window-weave.exe` and documentation.
+- **`Window-Weave-0.1.12-x64-Setup.exe`** — Optional Windows installer (when attached to the release).
 
 > **Tip for elevated apps (`v2rayN`, `Proxifier`, `Termifai`, etc.):**  
 > Because of Windows **UIPI** security isolation, an unelevated tab manager cannot move, resize, or minimize Administrator windows. If any grouped app runs as Administrator, click **Restart as Administrator** inside **General → Startup and tray** (or from the banner inside **Edit members**).
